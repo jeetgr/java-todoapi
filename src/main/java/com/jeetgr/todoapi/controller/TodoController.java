@@ -1,7 +1,7 @@
 package com.jeetgr.todoapi.controller;
 
 import com.jeetgr.todoapi.dto.TodoRequest;
-import com.jeetgr.todoapi.model.Todo;
+import com.jeetgr.todoapi.dto.TodoResponse;
 import com.jeetgr.todoapi.service.TodoService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -20,17 +20,17 @@ public class TodoController {
     }
 
     @PostMapping
-    public ResponseEntity<Todo> createTodo(@Valid @RequestBody TodoRequest request) {
+    public ResponseEntity<TodoResponse> createTodo(@Valid @RequestBody TodoRequest request) {
         return ResponseEntity.status(201).body(todoService.createTodo(request));
     }
 
     @GetMapping
-    public List<Todo> getAllTodos() {
+    public List<TodoResponse> getAllTodos() {
         return todoService.getAllTodos();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Todo> getTodoById(@PathVariable Long id) {
+    public ResponseEntity<TodoResponse> getTodoById(@PathVariable Long id) {
         return todoService
                 .getTodoById(id)
                 .map(ResponseEntity::ok)
@@ -38,7 +38,7 @@ public class TodoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Todo> updateTodo(
+    public ResponseEntity<TodoResponse> updateTodo(
             @PathVariable Long id,
             @Valid @RequestBody TodoRequest request) {
         return todoService

@@ -1,6 +1,8 @@
 package com.jeetgr.todoapi.service;
 
 import com.jeetgr.todoapi.dto.TodoRequest;
+import com.jeetgr.todoapi.dto.TodoResponse;
+import com.jeetgr.todoapi.mapper.TodoMapper;
 import com.jeetgr.todoapi.model.Todo;
 import com.jeetgr.todoapi.repository.TodoRepository;
 import org.springframework.stereotype.Service;
@@ -12,32 +14,36 @@ import java.util.Optional;
 public class TodoService {
 
     private final TodoRepository todoRepository;
+    private final TodoMapper todoMapper;
 
-    public TodoService(TodoRepository todoRepository) {
+    public TodoService(TodoRepository todoRepository, TodoMapper todoMapper) {
         this.todoRepository = todoRepository;
+        this.todoMapper = todoMapper;
     }
 
-
-    public Todo createTodo(TodoRequest request) {
+    public TodoResponse createTodo(TodoRequest request) {
         Todo todo = new Todo();
         todo.setTitle(request.getTitle());
         todo.setCompleted(false);
-        return todoRepository.save(todo);
+        return todoMapper.toResponse(todoRepository.save(todo));
     }
 
-    public List<Todo> getAllTodos() {
-        return todoRepository.findAll();
+    public List<TodoResponse> getAllTodos() {
+        return todoRepository.findAll()
+                .stream()
+                .map(todoMapper::toResponse)
+                .toList();
     }
 
-    public Optional<Todo> getTodoById(Long id) {
-        return todoRepository.findById(id);
+    public Optional<TodoResponse> getTodoById(Long id) {
+        return todoRepository.findById(id).map(todoMapper::toResponse);
     }
 
-    public Optional<Todo> updateTodo(Long id, TodoRequest request) {
+    public Optional<TodoResponse> updateTodo(Long id, TodoRequest request) {
         return todoRepository.findById(id).map(todo -> {
             todo.setTitle(request.getTitle());
             todo.setCompleted(request.isCompleted());
-            return todoRepository.save(todo);
+            return todoMapper.toResponse(todoRepository.save(todo));
         });
     }
 
