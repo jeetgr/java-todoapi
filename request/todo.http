@@ -6,11 +6,22 @@ GET http://localhost:8080/todos/1
 
 ###
 
-POST http://localhost:8080/todos?title=Learn Spring Boot
+POST http://localhost:8080/todos
+Content-Type: application/json
+
+{
+  "title": "Buy groceries"
+}
 
 ###
 
-PUT http://localhost:8080/todos/1?title=Buy groceries&completed=true
+PUT http://localhost:8080/todos/1
+Content-Type: application/json
+
+{
+  "title": "Buy groceries",
+  "completed": true
+}
 
 ###
 

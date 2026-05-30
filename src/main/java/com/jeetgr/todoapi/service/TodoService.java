@@ -1,5 +1,6 @@
 package com.jeetgr.todoapi.service;
 
+import com.jeetgr.todoapi.dto.TodoRequest;
 import com.jeetgr.todoapi.model.Todo;
 import com.jeetgr.todoapi.repository.TodoRepository;
 import org.springframework.stereotype.Service;
@@ -17,9 +18,9 @@ public class TodoService {
     }
 
 
-    public Todo createTodo(String title) {
+    public Todo createTodo(TodoRequest request) {
         Todo todo = new Todo();
-        todo.setTitle(title);
+        todo.setTitle(request.getTitle());
         todo.setCompleted(false);
         return todoRepository.save(todo);
     }
@@ -32,10 +33,10 @@ public class TodoService {
         return todoRepository.findById(id);
     }
 
-    public Optional<Todo> updateTodo(Long id, String title, boolean completed) {
+    public Optional<Todo> updateTodo(Long id, TodoRequest request) {
         return todoRepository.findById(id).map(todo -> {
-            todo.setTitle(title);
-            todo.setCompleted(completed);
+            todo.setTitle(request.getTitle());
+            todo.setCompleted(request.isCompleted());
             return todoRepository.save(todo);
         });
     }
