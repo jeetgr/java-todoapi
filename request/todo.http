@@ -1,0 +1,17 @@
+GET http://localhost:8080/todos
+
+###
+
+GET http://localhost:8080/todos/1
+
+###
+
+POST http://localhost:8080/todos?title=Learn Spring Boot
+
+###
+
+PUT http://localhost:8080/todos/1?title=Buy groceries&completed=true
+
+###
+
+DELETE http://localhost:8080/todos/1
