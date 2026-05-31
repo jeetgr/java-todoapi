@@ -2,6 +2,8 @@ package com.jeetgr.todoapi.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "todos")
 public class Todo {
@@ -13,32 +15,39 @@ public class Todo {
     @Column(nullable = false)
     private String title;
 
-    private Boolean completed;
+    @Column(nullable = false)
+    private Boolean completed = false;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
 
     public Todo() {
     }
 
-    public Long getId() {
-        return id;
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
     }
 
-    public String getTitle() {
-        return title;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public boolean isCompleted() {
-        return completed;
-    }
+    public Boolean isCompleted() { return completed; }
+    public void setCompleted(Boolean completed) { this.completed = completed; }
 
-    public void setCompleted(boolean completed) {
-        this.completed = completed;
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+
 }

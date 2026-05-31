@@ -11,7 +11,9 @@ public class TodoMapper {
         return new TodoResponse(
                 todo.getId(),
                 todo.getTitle(),
-                todo.isCompleted()
+                todo.isCompleted(),
+                todo.getCreatedAt(),
+                todo.getUpdatedAt()
         );
     }
 }

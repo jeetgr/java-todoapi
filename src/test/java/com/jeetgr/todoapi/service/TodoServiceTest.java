@@ -11,6 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,7 +38,13 @@ class TodoServiceTest {
         todo.setTitle("Buy groceries");
         todo.setCompleted(false);
 
-        TodoResponse response = new TodoResponse(1L, "Buy groceries", false);
+        TodoResponse response = new TodoResponse(
+                1L,
+                "Buy groceries",
+                false,
+                LocalDateTime.now(),
+                LocalDateTime.now()
+        );
 
         when(todoRepository.findAll()).thenReturn(List.of(todo));
         when(todoMapper.toResponse(todo)).thenReturn(response);
@@ -59,7 +66,13 @@ class TodoServiceTest {
         saved.setTitle("Read a book");
         saved.setCompleted(false);
 
-        TodoResponse response = new TodoResponse(1L, "Read a book", false);
+        TodoResponse response = new TodoResponse(
+                1L,
+                "Read a book",
+                false,
+                LocalDateTime.now(),
+                LocalDateTime.now()
+        );
 
         when(todoRepository.save(any(Todo.class))).thenReturn(saved);
         when(todoMapper.toResponse(saved)).thenReturn(response);
@@ -77,7 +90,13 @@ class TodoServiceTest {
         todo.setId(1L);
         todo.setTitle("Buy groceries");
 
-        TodoResponse response = new TodoResponse(1L, "Buy groceries", false);
+        TodoResponse response = new TodoResponse(
+                1L,
+                "Buy groceries",
+                false,
+                LocalDateTime.now(),
+                LocalDateTime.now()
+        );
 
         when(todoRepository.findById(1L)).thenReturn(Optional.of(todo));
         when(todoMapper.toResponse(todo)).thenReturn(response);
