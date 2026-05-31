@@ -3,9 +3,9 @@ spring:
     name: todoapi
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/tododb
-    username: postgres
-    password: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tododb }
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
 
   jpa:
     hibernate:

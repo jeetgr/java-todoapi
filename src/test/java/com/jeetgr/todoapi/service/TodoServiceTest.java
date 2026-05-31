@@ -10,6 +10,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -46,14 +50,17 @@ class TodoServiceTest {
                 LocalDateTime.now()
         );
 
-        when(todoRepository.findAll()).thenReturn(List.of(todo));
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<Todo> todoPage = new PageImpl<>(List.of(todo), pageable, 1);
+
+        when(todoRepository.findAll(pageable)).thenReturn(todoPage);
         when(todoMapper.toResponse(todo)).thenReturn(response);
 
-        List<TodoResponse> result = todoService.getAllTodos();
+        Page<TodoResponse> result = todoService.getAllTodos(pageable);
 
-        assertThat(result).hasSize(1);
-        assertThat(result.get(0).getTitle()).isEqualTo("Buy groceries");
-        verify(todoRepository, times(1)).findAll();
+        assertThat(result.getContent()).hasSize(1);
+        assertThat(result.getContent().getFirst().getTitle()).isEqualTo("Buy groceries");
+        verify(todoRepository, times(1)).findAll(pageable);
     }
 
     @Test

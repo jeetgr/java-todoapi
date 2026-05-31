@@ -48,15 +48,15 @@ class TodoControllerIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.title").value("Title must be between 1 to 100 characters"));
+                .andExpect(jsonPath("$.title").value("Title can not be blank"));
     }
 
     @Test
     void getAllTodos_returnsEmptyList_initially() throws Exception {
         mockMvc.perform(get("/todos"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$").isArray())
-                .andExpect(jsonPath("$").isEmpty());
+                .andExpect(jsonPath("$.content").isArray())
+                .andExpect(jsonPath("$.content").isEmpty());
     }
 
     @Test
