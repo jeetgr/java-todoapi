@@ -8,6 +8,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,8 +36,9 @@ public class TodoController {
 
     @Operation(summary = "Get all todos")
     @GetMapping
-    public List<TodoResponse> getAllTodos() {
-        return todoService.getAllTodos();
+    public ResponseEntity<Page<TodoResponse>> getAllTodos(
+            @PageableDefault(size = 10, sort = "createdAt") Pageable pageable) {
+        return ResponseEntity.ok(todoService.getAllTodos(pageable));
     }
 
     @Operation(summary = "Get a todo by ID")

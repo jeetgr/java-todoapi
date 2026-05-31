@@ -5,6 +5,8 @@ import com.jeetgr.todoapi.dto.TodoResponse;
 import com.jeetgr.todoapi.mapper.TodoMapper;
 import com.jeetgr.todoapi.model.Todo;
 import com.jeetgr.todoapi.repository.TodoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,11 +30,9 @@ public class TodoService {
         return todoMapper.toResponse(todoRepository.save(todo));
     }
 
-    public List<TodoResponse> getAllTodos() {
-        return todoRepository.findAll()
-                .stream()
-                .map(todoMapper::toResponse)
-                .toList();
+    public Page<TodoResponse> getAllTodos(Pageable pageable) {
+        return todoRepository.findAll(pageable)
+                .map(todoMapper::toResponse);
     }
 
     public Optional<TodoResponse> getTodoById(Long id) {
